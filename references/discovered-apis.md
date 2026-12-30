@@ -743,7 +743,7 @@ these four are cataloged here, none is in `sources.yml` yet.
 - **Quality**: Same primary-source benefits as the other two; `categories.team` /
   `categories.location` give the same org filter as Ashby's `department`.
 - **Notes**: Lower priority than Greenhouse/Ashby for this particular target list, because so
-  few of Jared's target companies still run on Lever. Worth registering only as a third-fallback
+  few of the target companies still run on Lever. Worth registering only as a third-fallback
   ATS so a company that *does* run Lever is never silently missed. Suggested actions:
   `list_postings` (`company`).
 
@@ -822,7 +822,7 @@ these four are cataloged here, none is in `sources.yml` yet.
 ### Events & Venues
 
 No events source is registered in `sources.yml` (61 sources; nothing for live city events), yet
-Jared asked on 2026-09-29 for a 3-day SF events aggregation and the pipeline built for it
+A 2026-09-29 request asked for a 3-day SF events aggregation, and the pipeline built for it
 (`indigokarasu.com/pinkpages/`, `sf-events-v2/fetch.mjs`) already consumes an undocumented public
 JSON feed with no key and no signup. Both entries below were verified live 2026-09-29 and are
 new against `sources/index.md` and this file. **Registration remains the open gap.**
