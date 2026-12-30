@@ -57,6 +57,7 @@ _Lookup by what data you need. Cross-references the main source index._
 | Data | Best Source | Alternatives | Notes |
 |------|-------------|--------------|-------|
 | Volunteer / campaign events | Mobilize America API | — | Keyless public reads; 361k+ US events; filter by zip + radius |
+| San Francisco open data | DataSF Socrata API | — | Every DataSF dataset, including Registered Business Locations (business registrations, parcels, permits) |
 
 ### Archives & Newspapers
 | Data | Best Source | Alternatives | Notes |
@@ -1575,3 +1576,14 @@ provide appointment slots, not factual lookups. Already well-documented in
   (`ocas-spot/references/platforms/`) document these extensively.
 - **Verdict**: Not candidates for Reach registration. Booking platforms, not
   data sources. Already documented in the Spot skill.
+
+### Civic & Government (2026-12-27 reach:api-mine)
+
+#### San Francisco DataSF portal (Socrata Open Data API)
+- **Endpoint**: `https://data.sf.gov/resource/{dataset-id}.json` — Socrata SODA API. Query params `$where`, `$select`, `$limit`, `$offset`, `$order`, `$group`, `$query`, `$q`; app token via `X-App-Token` header optional. Portal host `data.sfgov.org` redirects to `data.sf.gov`; `https://` works from this host (verified live with curl).
+- **Data**: Every City & County of San Francisco open dataset on the Socrata portal: business registrations, parcels, permits, 311, crime, budgets, elections, inspections. Example: Registered Business Locations dataset `g8m3-pdis` — updated daily; fields `uniqueid`, `certificate_number`, `ownership_name`, `dba_name`, `full_business_address`, `city`, `state`, `business_zip`, `location_start_date`, `location_end_date`, `dba_start_date`, `dba_end_date`, `administratively_closed`, plus geocoded `location`. Verified live: a row returned with `data_as_of: 2026-12-27`, `data_loaded_at: 2026-12-27T04:09:49`. Note rows are not SF-only (e.g. Daly City addresses appear); city filtering must be applied client-side.
+- **Auth**: None required for public reads. Optional app token identifies the caller and raises rate limits.
+- **Rate limits**: Not documented for anonymous reads; treat as low-volume. No key means no quota tracking hook in Reach yet.
+- **Quality**: Primary source — the City & County of San Francisco's own open-data portal; raw JSON, no scraping.
+- **Verdict**: Catalog it. `g8m3-pdis` updates daily, so it can be diffed between snapshots; a Socrata connector beats manual snapshot pulls and covers every other DataSF dataset. Not yet registered in `sources.yml` — this is a discovery catalog entry, not an integration.
+- **Source session**: `reach:api-mine` cron run 2026-12-27.
